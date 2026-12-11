@@ -100,6 +100,21 @@ nav button.on{background:var(--bg)}
 dialog label{display:block;margin-top:8px}
 #print{display:none}
 @media print{body{background:#fff!important;color:#000!important;padding:0!important;font:11pt/1.4 system-ui,"Segoe UI",sans-serif}main,nav,dialog,.gear{display:none!important}#print{display:block}}
+.bw{display:flex;gap:12px;align-items:flex-start}
+.av{flex:0 0 48px;width:48px;height:48px}.av svg{width:100%;height:100%;display:block;overflow:visible}
+.av .f{fill:var(--ac);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 55%,transparent))}.av .e{fill:var(--on)}.av .m{fill:none;stroke:var(--on);stroke-width:2.6;stroke-linecap:round}
+.av circle.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.av.cheer{animation:bhop .55s ease 2}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes bhop{40%{transform:translateY(-8px)}}
+.bb{flex:1;min-width:0;animation:bpop .28s ease}.bn{font-size:12px;color:var(--mu);letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.bt{font-size:16px;line-height:1.4}.you{font-size:12px;color:var(--mu);margin-bottom:4px}
+@keyframes bpop{from{opacity:0;transform:translateY(5px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{padding:9px 14px;border-radius:999px;font-size:14px}
+#bud .row,#fmbud .row{margin-top:12px}
+#fmbud{width:min(460px,100%);text-align:left;margin:6px 0}#fmbud .bt{font-size:15px}
+#prom b{font:300 32px ui-sans-serif,system-ui,sans-serif;color:var(--tx);margin-right:4px}
+@media(prefers-reduced-motion:reduce){.av.cheer,.av circle.e,.bb{animation:none}}
 </style></head><body>
 <button class="gear" id="gear" data-v="set" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 <main>
@@ -111,6 +126,7 @@ dialog label{display:block;margin-top:8px}
   <div class="card tank"><div class="ringw"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="rt" cx="110" cy="110" r="96"/><circle id="ring" class="rp" cx="110" cy="110" r="96"/></svg>
     <div class="rin"><div class="mu" id="lbl">Ready</div><div class="big" id="time">25:00</div><div class="mu" id="cur"></div></div></div>
   </div>
+  <div class="card" id="bud"></div>
   <div class="card">
     <div id="idle"><button class="p cta" id="mini">Just 5 minutes</button><button id="go">Start focus</button></div>
     <div id="run" class="row hide"><button id="fmb" class="hide">Focus mode</button><button id="stop">Quit</button></div>
@@ -154,6 +170,7 @@ dialog label{display:block;margin-top:8px}
 </section>
 <section id="v-stats">
   <div class="card stats"><div><b id="s1">0</b><span class="mu">min today</span></div><div><b id="s2">0</b><span class="mu">days this week</span></div><div><b id="s3">0</b><span class="mu">sessions</span></div></div>
+  <div class="card"><h2>Promises kept (7 days)</h2><div class="mu" id="prom"></div></div>
   <div class="card wide"><h2>Last 12 weeks</h2><div class="heat" id="heat"></div><div class="mu" id="heatn" style="margin-top:8px"></div></div>
   <div class="card"><h2>Last 7 days</h2><div class="bars" id="bars"></div><div style="height:18px"></div></div>
   <div class="card"><h2>What gets in the way</h2><div id="quits" class="mu"></div><div class="mu" id="qh" style="margin-top:8px"></div></div>
@@ -164,6 +181,13 @@ dialog label{display:block;margin-top:8px}
     <div class="mu" id="lvd"></div></div>
   <div class="card"><h2>Minutes</h2>
     <div class="row"><label class="mu">Focus<input id="sf" type="number" min="1"></label><label class="mu">Break<input id="ss" type="number" min="1"></label><label class="mu">Long break<input id="sl" type="number" min="1"></label></div></div>
+  <div class="card"><h2>Buddy</h2>
+    <label class="mu"><input type="checkbox" id="sbd"> Show my buddy</label>
+    <label class="mu">Name<input id="sbnm" maxlength="20" placeholder="Buddy"></label>
+    <label class="mu">Style<select id="sbt"><option value="w">Warm</option><option value="d">Direct</option><option value="p">Playful</option></select></label>
+    <label class="mu"><input type="checkbox" id="sbi"> Ask my goal before full sessions</label>
+    <label class="mu"><input type="checkbox" id="sbc"> Halfway check-in</label>
+    <label class="mu"><input type="checkbox" id="sbnu"> Gentle nudges when idle</label></div>
   <div class="card"><h2>Focus</h2>
     <label class="mu">Daily goal (minutes, 0 to hide)<input id="sg" type="number" min="0" step="5"></label>
     <label class="mu">Completion sound<select id="ssn"><option value="chime">Chime</option><option value="bell">Bell</option><option value="soft">Soft</option><option value="off">Off</option></select></label>
@@ -193,6 +217,7 @@ dialog label{display:block;margin-top:8px}
  <div class="row"><button id="eo-x">Close</button><button id="eo-sh" class="hide">Share…</button><button id="eo-pdf">PDF</button><button class="p" id="eo-c">Copy text</button></div></dialog>
 <div id="print" class="rpt"></div>
 <div id="fm" class="hide"><div class="mu" id="fml">Focus</div><div class="big" id="fmt">25:00</div><div class="mu" id="fmc"></div>
+ <div id="fmbud"></div>
  <div class="row"><input id="fmp" placeholder="Park a thought"><button id="fmpa" style="flex:0">Park</button></div>
  <div class="row"><button id="fmx">Exit focus mode</button><button id="fmq">Quit</button></div></div>
 <dialog id="dlg"><h2 id="dm"></h2><input id="di" class="hide"><div class="row" id="db"></div></dialog>
@@ -217,24 +242,24 @@ function notify(t,b){if(!('Notification'in window)||Notification.permission!=='g
  navigator.serviceWorker?.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',tag:'ff',renotify:true,vibrate:[200,100,200,100,400],requireInteraction:true,silent:false})).catch(()=>new Notification(t,{body:b}))}
 
 function start(mode,min,mini){if(mode==='focus'&&S.set.fa)FM=true;if(mode==='focus'&&!S.clk){const k=S.tasks.find(x=>x.id===S.cur);if(k&&isW(k))S.clk={in:mn(Date.now()),task:k.t,c:k.c||''}}if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
- S.timer={mode,end:Date.now()+min*6e4,total:min*60,task:S.cur,mini:!!mini};save();render()}
+ S.timer={mode,end:Date.now()+min*6e4,total:min*60,task:S.cur,mini:!!mini,intent:mode==='focus'?PI:''};PI='';BM=null;save();render()}
 function brk(){const L=S.cycle%4===0;start(L?'long':'short',L?S.set.l:S.set.s)}
-function done(t){S.log.push({d:day(),m:Math.round(t.total/60),task:t.task,ok:1,w:wOf(t.task)});const td=day(),y=day(new Date(Date.now()-864e5));
+function done(t){S.log.push({d:day(),m:Math.round(t.total/60),task:t.task,ok:1,w:wOf(t.task),lid:Date.now(),i:t.intent||''});const td=day(),y=day(new Date(Date.now()-864e5));
  if(S.last!==td){S.streak=S.last===y?S.streak+1:1;S.last=td}}
 function finish(){const t=S.timer;S.timer=null;beep();navigator.vibrate&&navigator.vibrate([120,60,120]);
- if(t.mode==='focus'){done(t);if(!t.mini)S.cycle++;notify('Session complete','Nice work.');save();render();
+ if(t.mode==='focus'){done(t);if(!t.mini)S.cycle++;notify('Session complete','Nice work.');save();render();BM=null;if(bdFinish(t))return;
   if(t.mini)ask('5 minutes done. Keep going?',[['Stop here',()=>{}],['Full session',()=>start('focus',S.set.f),1]]);
   else ask('Nice work. What next?',[['Keep going +10 min',()=>start('focus',10)],['Task done',()=>{const k=S.tasks.find(x=>x.id===t.task);if(k){k.done=1;k.dt=Date.now()}save();render();brk()}],['Take a break',brk,1]]);
  }else{notify('Break over','Ready for the next session?');save();render()}}
 function stop(){const t=S.timer;if(!t)return;
  if(t.mode!=='focus'){S.timer=null;save();render();return}
- const lv=S.set.lv,quit=why=>{S.log.push({d:day(),m:Math.round((t.total-(t.end-Date.now())/1000)/60),task:t.task,ok:0,why,s:lv==='strict'?1:0,h:new Date().getHours(),w:wOf(t.task)});S.timer=null;save();render();if(S.clk)setTimeout(()=>ask('Session ended. Keep the clock running?',[['Keep running',()=>{}],['Clock out',clockOut,1]]),50)};
+ const lv=S.set.lv,quit=why=>{S.log.push({d:day(),m:Math.round((t.total-(t.end-Date.now())/1000)/60),task:t.task,ok:0,why,s:lv==='strict'?1:0,h:new Date().getHours(),w:wOf(t.task),i:t.intent||''});S.timer=null;save();render();bdQuit(why);if(S.clk)setTimeout(()=>ask('Session ended. Keep the clock running?',[['Keep running',()=>{}],['Clock out',clockOut,1]]),50)};
  ask('Quit this session? What got in the way?',[['Keep going',()=>{},1],...['Distracted','Too hard','Interrupted','Tired','Other'].map(r=>[r,()=>quit(r)]),...(lv==='gentle'?[['Just stop',()=>quit('')]]:[])])}
 
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function paint(){const t=S.timer;if(!t)return;const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
  $('#time').textContent=$('#fmt').textContent=fmt(left);$('#ring').style.strokeDashoffset=603.2*(1-left/t.total);document.title=fmt(left)+' FocusFlow'}
-function tick(){if(S.clk){$('#tclock').textContent=$('#cpt').textContent=hms(Date.now()-S.clk.in);if(Date.now()-(S.clk.w||S.clk.in)>144e5&&!$('#dlg').open){S.clk.w=Date.now();save();ask('Your clock has been running for hours. Still working?',[['Clock out',clockOut],['Still working',()=>{},1]])}}if(!S.timer)return;S.timer.end<=Date.now()?finish():paint()}
+function tick(){bdTick();if(S.clk){$('#tclock').textContent=$('#cpt').textContent=hms(Date.now()-S.clk.in);if(Date.now()-(S.clk.w||S.clk.in)>144e5&&!$('#dlg').open){S.clk.w=Date.now();save();ask('Your clock has been running for hours. Still working?',[['Clock out',clockOut],['Still working',()=>{},1]])}}if(!S.timer)return;S.timer.end<=Date.now()?finish():paint()}
 
 function render(){const t=S.timer,m=t?t.mode:'idle';document.body.dataset.m=m;
  $('#idle').classList.toggle('hide',!!t);
@@ -258,9 +283,8 @@ function render(){const t=S.timer,m=t?t.mode:'idle';document.body.dataset.m=m;
  $('#quits').innerHTML=qe.length?qe.map(([r,n])=>`<div class="item"><span>${esc(r)}</span><b>${n}</b></div>`).join(''):"Nothing yet. That's a good sign.";
  document.querySelectorAll('#lv button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.set.lv));
  $('#lvd').textContent=LVD[S.set.lv];$('#sf').value=S.set.f;$('#ss').value=S.set.s;$('#sl').value=S.set.l;
- $('#parkc').classList.toggle('hide',!(t&&t.mode==='focus'));renderTs();renderHi();renderMore();renderMode();renderNotes();save()}
+ $('#parkc').classList.toggle('hide',!(t&&t.mode==='focus'));renderTs();renderHi();renderMore();renderMode();renderNotes();renderBuddy();save()}
 
-$('#go').onclick=()=>start('focus',S.set.f);
 $('#mini').onclick=()=>start('focus',5,1);
 $('#stop').onclick=stop;
 const addP=()=>{const v=$('#pin').value.trim();if(v){S.park.push(v);$('#pin').value='';render()}};
@@ -356,6 +380,105 @@ $('#cpill').onclick=()=>goTo('time');
 $('#sth').onchange=e=>{S.set.th=e.target.value;render()};
 function renderMode(){$('#topbar').classList.toggle('hide',!S.clk);$('#tmore').classList.toggle('hide',!TM);document.documentElement.dataset.t=S.set.th||'dark';$('#sth').value=S.set.th||'dark'}
 const wOf=id=>{const k=S.tasks.find(x=>x.id===id);return k&&isW(k)?1:0};
+/* ---------- Accountability buddy (rule-based, free, no AI service) ---------- */
+let BM=null,CH=[],IN=null,BSIG='',YOU='',PI='',LAST=Date.now(),LASTN=0,HIDT=0;
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{LAST=Date.now()},true));
+const bdOn=()=>S.set.bd!==0,bnm=()=>((S.set.bnm||'Buddy')+'').trim()||'Buddy';
+const T3=(w,d,p)=>({w,d,p})[S.set.bt||'w']||w;
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const openT=()=>S.tasks.filter(x=>!x.done);
+const curT=()=>{const k=S.tasks.find(x=>x.id===S.cur&&!x.done);return k?trunc(k.t,40):''};
+const todayLog=()=>S.log.filter(l=>l.ok&&l.d===day()),todayMin=()=>todayLog().reduce((a,l)=>a+l.m,0);
+const onToday=()=>$('#v-timer').classList.contains('on');
+function say(o){o.you=YOU;YOU='';BM=o;BSIG='';renderBuddy(true)}
+function ping(){if((S.set.snd||'chime')==='off')return;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=523;g.gain.setValueAtTime(.1,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.5)}catch(e){}}
+const doneBrk=k=>{k.done=1;k.dt=Date.now();save();render();brk()};
+const stuckC=["I'm stuck",()=>stuck()];
+
+function askIntent(){const f=S.set.f;if(S.set.bi===0||!bdOn()){start('focus',f);return}
+ say({mood:'hi',t:T3("What will you get done in this session? Keep it small.","State your goal for this session.","What's the mission for this round?"),inp:{ph:'e.g. finish the intro slide',btn:'Start',opt:1,fn:v=>{PI=v;start('focus',f)}},chips:[['Skip',()=>start('focus',f)]]})}
+
+function offer5(){if(S.timer)return say({mood:'cheer',t:T3("Added. I'll bring it up after this round.","Added.","Quest added!"),exp:Date.now()+6e3,chips:[]});
+ say({mood:'cheer',t:T3("Got it. Want to start with just 5 minutes?","Added. Start 5 minutes?","Quest locked in! Five minutes?"),chips:[['Start 5 minutes',()=>start('focus',5,1)],['Later',()=>{}]]})}
+
+function tiny(){const k=S.tasks.find(x=>x.id===S.cur&&!x.done);
+ say({mood:'hi',t:T3("Let's shrink it. What's the very first 2-minute step?","Shrink it. What's the first 2-minute step?","Big boss fight! Find a tiny first hit. What's the first step?"),inp:{ph:'e.g. open the file',btn:'Add step',fn:v=>{const id=Date.now()+'t';S.tasks.push({id,t:'First step: '+v,c:k?k.c||'':'',est:5,w:k&&isW(k)?1:0,done:0});S.cur=id;render();offer5()}},chips:[['Cancel',()=>{}]]})}
+
+function easier(){const o=openT().filter(x=>x.id!==S.cur).sort((a,b)=>(a.est||99)-(b.est||99)).slice(0,3);
+ if(!o.length)return say({mood:'hi',t:T3("You have no other tasks. Want to add a small one?","No other tasks. Add a small one.","No other quests. Add an easy one?"),inp:{ph:'A small task',btn:'Add',fn:v=>{const id=Date.now()+'e';S.tasks.push({id,t:v,done:0});S.cur=id;render();offer5()}},chips:[['Cancel',()=>{}]]});
+ say({mood:'hi',t:T3("Here are the lighter ones. Pick one to warm up.","Pick a lighter task.","Warm-up time. Pick an easy win."),chips:[...o.map(x=>[trunc(x.t,26),()=>{S.cur=x.id;if(S.timer)render();else start('focus',5,1)}]),['Cancel',()=>{}]]})}
+
+function reset(){if(S.timer&&S.timer.mode==='focus')return say({mood:'rest',t:T3("Finish this round first. I'm right here.","Finish this round first.","Hang tight, finish this round first."),exp:Date.now()+6e3,chips:[]});
+ if(!S.timer)start('short',2);
+ say({mood:'rest',t:T3("Two minutes. Breathe in for 4, out for 6. Drink some water.","Two minutes. Breathe. Water.","Reset time! Shake it out, sip some water."),exp:Date.now()+12e4,chips:[]})}
+
+function stuck(){say({mood:'rest',t:T3("Stuck is normal. Pick one and we'll get moving.","Stuck. Pick one.","Stuck? No problem. Pick your move."),chips:[['Make it tiny',tiny],['Easier task',easier],['2-min reset',reset]]})}
+
+function whyReply(w,lid){const e=lid&&S.log.find(l=>l.lid===lid);if(e&&!e.why){e.why=w;save()}
+ if(w==='Too big'||w==='Too hard')return tiny();
+ if(w==='Distracted')return say({mood:'hi',t:T3("It happens to everyone. Want to try a shorter round?","Distracted. Try 10 minutes, phone away.","The squirrels won that round. Rematch in 10?"),chips:[['10-minute round',()=>start('focus',10)],['Take a break',brk],['Not now',()=>{}]]});
+ if(w==='Tired')return say({mood:'rest',t:T3("Rest is part of the work. Take a proper break.","Tired. Take a real break.","Recharge mode! Take a proper break."),chips:[['Take a break',brk],['Later',()=>{}]]});
+ if(w==='Interrupted')return say({mood:'hi',t:T3("Fair enough. Ready to pick it back up?","Interrupted. Resume?","Life happened! Ready to jump back in?"),chips:[['Resume 10 min',()=>start('focus',10)],['Later',()=>{}]]});
+ say({mood:'hi',t:T3("No worries. Whenever you're ready.","Okay. Start when ready.","All good. Whenever you're ready."),chips:[['Just 5 minutes',()=>start('focus',5,1)],['Later',()=>{}]]})}
+const whyChips=lid=>['Too big','Distracted','Tired','Interrupted'].map(w=>[w,()=>whyReply(w,lid)]);
+
+function res(lid,r){const e=S.log.find(l=>l.lid===lid);if(e){e.res=r;save()}const k=S.tasks.find(x=>e&&x.id===e.task);
+ if(r==='y')return say({mood:'cheer',t:T3("Yes! Promise kept. I'm proud of you.","Promise kept. Good.","BOOM! Promise kept!"),chips:[...(k&&!k.done?[['Mark task done',()=>doneBrk(k)]]:[]),['Take a break',brk],['Another round',askIntent]]});
+ if(r==='p')return say({mood:'hi',t:T3("Partly still counts. What's the next small piece?","Partial. What's the next piece?","Progress is progress! What's the next bite?"),inp:{ph:'Next small piece',btn:'Next round',opt:1,fn:v=>{PI=v;start('focus',S.set.f)}},chips:[['Take a break',brk]]});
+ say({mood:'rest',t:T3("Thanks for being honest. What got in the way?","Noted. What got in the way?","Honesty points! What got in the way?"),chips:whyChips(lid)})}
+
+function bdFinish(t){BM=null;if(!bdOn()||!onToday())return false;const k=S.tasks.find(x=>x.id===t.task),m=Math.round(t.total/60),e=S.log[S.log.length-1],lid=e&&e.lid;
+ if(t.mini){say({mood:'cheer',t:T3("5 minutes done. That's a win. Want to keep going?","5 minutes done. Continue?","Five minutes crushed! Keep the streak going?"),chips:[['Full session',askIntent],['Stop here',()=>{}]]});return true}
+ if(t.intent&&lid){say({mood:'hi',t:T3(`Time! Did you get it done: “${trunc(t.intent,60)}”?`,`Time. Goal met: “${trunc(t.intent,60)}”?`,`Ding! Mission “${trunc(t.intent,60)}”, did you pull it off?`),chips:[['Yes!',()=>res(lid,'y')],['Partly',()=>res(lid,'p')],['Not really',()=>res(lid,'n')]]});return true}
+ say({mood:'cheer',t:T3(`${m} minutes done. Nice work. Take a break?`,`${m} minutes done. Break?`,`Ding! ${m} minutes in the bag. Break time?`),chips:[['Take a break',brk],['Another round',askIntent],...(k&&!k.done?[['Mark task done',()=>doneBrk(k)]]:[])]});return true}
+
+function bdQuit(w){if(!bdOn())return;BM=null;if(!w||w==='Other')return whyReply('Other',null);whyReply(w,null)}
+
+function checkin(){say({mood:'focus',t:T3("Halfway there. Still with me?","Halfway. On task?","Halftime! Still in the zone?"),chips:[['Locked in',()=>say({mood:'cheer',t:T3("Love that. Keep going.","Good. Continue.","Let's goooo."),exp:Date.now()+5e3,chips:[]})],['Drifted a bit',()=>{const t=S.timer;if(t){t.drift=(t.drift||0)+1;save()}say({mood:'hi',t:T3("That's okay, it happens. Come back for just the next 5 minutes.","Noted. Back to it. Next 5 minutes only.","Squirrel! Totally normal. Next 5 minutes, go."),exp:Date.now()+8e3,chips:[]})}]]});ping();navigator.vibrate&&navigator.vibrate(60)}
+function nudge(){const o=openT()[0],k=curT()||(o?trunc(o.t,40):'');if(!k)return;say({mood:'hi',t:T3(`Still here? “${k}” is waiting. Want to try just 5 minutes?`,`Idle. Start 5 minutes on “${k}”?`,`Psst… “${k}” misses you. Five minutes?`),chips:[['Just 5 minutes',()=>{if(!curT()&&o)S.cur=o.id;start('focus',5,1)}],['Not now',()=>{}],stuckC]})}
+function bdTick(){if(!bdOn())return;const t=S.timer,now=Date.now();
+ if(BM&&BM.exp&&now>BM.exp){BM=null;BSIG='';renderBuddy()}
+ if(t&&t.mode==='focus'&&S.set.bc!==0&&!t.ck&&t.total>=900&&now>=t.end-t.total*500){t.ck=1;save();checkin()}
+ if(!t&&!BM&&S.set.bnu!==0&&document.visibilityState==='visible'&&now-LAST>18e4&&now-LASTN>6e5&&openT().length&&onToday()&&!$('#dlg').open){LASTN=now;nudge()}}
+
+function wrap(){const m=todayMin(),n=todayLog().length,dn=S.tasks.filter(x=>x.done&&x.dt&&day(new Date(x.dt))===day()).length,pr=S.log.filter(l=>l.d===day()&&l.res),kept=pr.filter(l=>l.res==='y').length;
+ if(!m)return say({mood:'rest',t:T3("No focus sessions today, and that's okay. Tomorrow is a fresh start. Want to set one thing for tomorrow?","No sessions today. Set one task for tomorrow?","Rest day! Want to line up one quest for tomorrow?"),chips:[['Plan tomorrow',plan],['Not now',()=>{}]]});
+ const b=[m+' min focused',n+' session'+(n===1?'':'s')];if(dn)b.push(dn+' task'+(dn===1?'':'s')+' finished');if(pr.length)b.push(kept+'/'+pr.length+' promises kept');
+ say({mood:'cheer',t:T3(`Today: ${b.join(', ')}. That's real progress. How are you feeling?`,`Today: ${b.join(', ')}. How did it go?`,`Day report: ${b.join(', ')}. How are you feeling?`),chips:[['Good',()=>wrapR('g')],['Okay',()=>wrapR('o')],['Rough day',()=>wrapR('r')]]})}
+function wrapR(k){const M={g:T3("Great. Enjoy your evening, you earned it.","Good. Rest up.","Look at you! Go enjoy the evening."),o:T3("Okay is fine. Showing up counts. Tomorrow is a fresh start.","Okay. Reset tomorrow.","Okay days count too. New quest tomorrow!"),r:T3("Rough days happen. You still showed up, and that matters. Be kind to yourself tonight.","Rough day. You showed up. Rest.","Rough one. You still showed up, and that's a win. Rest up.")};
+ say({mood:k==='r'?'rest':'cheer',t:M[k],chips:[['Plan tomorrow',plan],['Done for today',()=>{}]]})}
+function plan(){say({mood:'hi',t:T3("What's the one thing for tomorrow?","One task for tomorrow?","What's tomorrow's big quest?"),inp:{ph:'e.g. Send the revised cut',btn:'Add',fn:v=>{const id=Date.now()+'p';S.tasks.push({id,t:v,done:0,p:day(new Date(Date.now()+864e5))});render();say({mood:'cheer',t:T3("Locked in for tomorrow. Rest well.","Set for tomorrow.","Quest set for tomorrow. Sleep well!"),exp:Date.now()+8e3,chips:[]})}},chips:[['Cancel',()=>{}]]})}
+
+function bdView(){if(BM)return BM;const t=S.timer,k=curT(),o=openT(),m=todayMin(),h=new Date().getHours();
+ if(t&&t.mode==='focus'){const g=t.intent?trunc(t.intent,50):'';
+  return{mood:'focus',t:g?T3(`Your goal: “${g}”. I'm right here with you.`,`Goal: “${g}”. Go.`,`Mission: “${g}”. I'm guarding the door.`):T3(`I'm right here with you${k?` on “${k}”`:''}.`,`Focus${k?`: ${k}`:''}.`,`Locked in${k?` on “${k}”`:''}. I'm guarding the door.`),chips:[stuckC,['Park a thought',()=>{const el=$('#fm').classList.contains('hide')?$('#pin'):$('#fmp');el&&el.focus()}]]}}
+ if(t)return{mood:'rest',t:T3("Break time. Water, stretch, look at something far away.","Break. Move and hydrate.","Break! Stretch like a cat."),chips:[]};
+ if(!o.length)return{mood:'hi',t:h<12?T3("Good morning. What's the one thing that would make today a win?","Morning. What's the one thing for today?","Rise and shine! What's today's one big quest?"):T3("What's one thing you'd like to get done? Small is fine.","What's the one task? Type it.","What's the next quest? Small is fine."),inp:{ph:'e.g. Reply to the Acme email',btn:'Add',fn:v=>{const id=Date.now()+'b';S.tasks.push({id,t:v,done:0,p:day()});S.cur=id;render();offer5()}},chips:[]};
+ if(m>0){const w=['Wrap up my day',wrap];return{mood:'cheer',t:T3(`${m} min focused today. I'm proud of you. Another round when you're ready.`,`${m} min done today. Another round?`,`${m} minutes today! You're on a roll.`),chips:h>=18?[w,stuckC]:[stuckC,w]}}
+ return{mood:'hi',t:T3(`Ready when you are${k?`. First up: “${k}”`:''}. Just start small.`,`${k?'Next: '+k+'. ':''}Start.`,`${k?'“'+k+'” is calling. ':''}Five minutes is all it takes.`),chips:[['Feels big? Shrink it',tiny],stuckC]}}
+
+const AVS={hi:'<circle class="e" cx="17" cy="21" r="2.8"/><circle class="e" cx="31" cy="21" r="2.8"/><path class="m" d="M16 30q8 7 16 0"/>',focus:'<path class="m" d="M13 21h8M27 21h8M19 31h10"/>',rest:'<path class="m" d="M13 22q4-4 8 0M27 22q4-4 8 0M17 30q7 4 14 0"/>',cheer:'<path class="m" d="M13 22q4-5 8 0M27 22q4-5 8 0"/><path class="e" d="M15 29q9 11 18 0z"/>'};
+const av=m=>`<div class="av ${m}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="23"/>${AVS[m]||AVS.hi}</svg></div>`;
+const bdHTML=v=>`<div class="bw">${av(v.mood||'hi')}<div class="bb"><div class="bn">${esc(bnm())}</div>${v.you?`<div class="you">You: ${esc(trunc(v.you,50))}</div>`:''}<div class="bt">${esc(v.t)}</div></div></div>${v.inp?`<div class="row"><input class="bi" maxlength="120" placeholder="${esc(v.inp.ph)}" aria-label="${esc(v.inp.ph)}"><button class="p bsend" style="flex:0 0 auto">${esc(v.inp.btn)}</button></div>`:''}${v.chips&&v.chips.length?`<div class="chips">${v.chips.map((c,i)=>`<button data-bi="${i}">${esc(c[0])}</button>`).join('')}</div>`:''}`;
+
+function renderBuddy(foc){const on=bdOn();$('#bud').classList.toggle('hide',!on);
+ const sy=(id,v,c)=>{const e=$(id);if(e&&document.activeElement!==e){c?e.checked=v:e.value=v}};
+ sy('#sbd',on,1);sy('#sbnm',bnm());sy('#sbt',S.set.bt||'w');sy('#sbi',S.set.bi!==0,1);sy('#sbc',S.set.bc!==0,1);sy('#sbnu',S.set.bnu!==0,1);
+ const f=day(new Date(Date.now()-6*864e5)),pr=S.log.filter(l=>l.d>=f&&l.res),y=pr.filter(l=>l.res==='y').length,p=pr.filter(l=>l.res==='p').length;
+ $('#prom').innerHTML=pr.length?`<b>${y}</b> of ${pr.length} kept${p?` · ${p} partly`:''}`:'Set a goal before a focus session and answer honestly when it ends. Your kept promises show up here.';
+ if(!on){$('#fmbud').innerHTML='';BSIG='';return}
+ const v=bdView(),sig=JSON.stringify([bnm(),S.set.bt,v.mood,v.you,v.t,v.chips&&v.chips.map(c=>c[0]),v.inp&&v.inp.ph]);
+ if(sig===BSIG)return;BSIG=sig;CH=v.chips||[];IN=v.inp||null;const h=bdHTML(v);$('#bud').innerHTML=h;$('#fmbud').innerHTML=h;
+ if(foc&&IN){const i=($('#fm').classList.contains('hide')?$('#bud'):$('#fmbud')).querySelector('.bi');i&&i.focus()}}
+
+function submitIn(box){if(!box||!IN)return;const i=box.querySelector('.bi'),v=i?i.value.trim():'';if(!v&&!IN.opt){i&&i.focus();return}const f=IN.fn;YOU=v;BM=null;f(v);if(!BM)YOU='';BSIG='';renderBuddy(!!BM)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bi]');if(b){const c=CH[+b.dataset.bi];if(c){YOU=c[0];BM=null;c[1]();if(!BM)YOU='';BSIG='';renderBuddy(!!BM)}return}const s=e.target.closest('.bsend');if(s)submitIn(s.closest('#bud,#fmbud'))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('bi')){e.preventDefault();submitIn(e.target.closest('#bud,#fmbud'))}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){HIDT=Date.now();return}
+ if(bdOn()&&HIDT&&Date.now()-HIDT>18e5&&!S.timer&&!BM&&S.set.bnu!==0&&openT().length&&onToday()){HIDT=0;LAST=LASTN=Date.now();const k=curT();say({mood:'hi',t:T3(`Welcome back! Ready to ease in with 5 minutes${k?` on “${k}”`:''}?`,`Back. Start 5 minutes${k?' on '+k:''}?`,`You're back! Five minutes${k?' on “'+k+'”':''}?`),chips:[['Just 5 minutes',()=>start('focus',5,1)],['Not now',()=>{}]]})}});
+[['#sbd','bd',1],['#sbnm','bnm',0],['#sbt','bt',0],['#sbi','bi',1],['#sbc','bc',1],['#sbnu','bnu',1]].forEach(([id,k,c])=>$(id).onchange=e=>{S.set[k]=c?(e.target.checked?1:0):e.target.value;BSIG='';render()});
+$('#go').onclick=()=>askIntent();
+
 let SHOWALL=false,TM=false,FM=false,AC=null,AN=null,AT='';
 function amb(k){if(k===AT)return;AT=k;if(AN){try{AN.stop()}catch(e){}AN=null}if(!k)return;
  try{AC=AC||new AudioContext();AC.resume&&AC.resume();const sr=AC.sampleRate,b=AC.createBuffer(1,sr*3,sr),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(k==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}
